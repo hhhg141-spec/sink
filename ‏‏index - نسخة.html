@@ -1,0 +1,90 @@
+<html>
+<head>
+<title></title>
+<style>
+.snik {
+  position: absolute;          
+  top: 50px;                   
+  left: 50px;
+  height: 20px;
+  width: 20px;
+  background-color: brown;
+}
+
+.bin {
+  position: absolute;          
+  top: 150px;                  
+  left: 150px;
+  background-color: black;
+  height: 20px;
+  width: 20px;
+}
+</style>
+</head>
+<body>
+<div class="snik"></div>
+<div class="bin"></div>
+
+<script>
+  const snik = document.querySelector('.snik');
+  const bin = document.querySelector('.bin');
+
+  let topPos = 50;   
+  let leftPos = 50;  
+  const step = 10;   
+
+  document.addEventListener('keydown', function(event) {
+    switch(event.key) {
+      case "ArrowUp":
+        topPos -= step;
+        break;
+      case "ArrowDown":
+        topPos += step;
+        break;
+      case "ArrowLeft":
+        leftPos -= step;
+        break;
+      case "ArrowRight":
+        leftPos += step;
+        break;
+    }
+    snik.style.top = topPos + "px";
+    snik.style.left = leftPos + "px";
+
+    // التحقق من الاصطدام
+    const snikLeft = snik.offsetLeft;
+    const snikTop = snik.offsetTop;
+    const snikRight = snikLeft + snik.offsetWidth;
+    const snikBottom = snikTop + snik.offsetHeight;
+
+    const binLeft = bin.offsetLeft;
+    const binTop = bin.offsetTop;
+    const binRight = binLeft + bin.offsetWidth;
+    const binBottom = binTop + bin.offsetHeight;
+
+    if (
+      snikLeft < binRight &&
+      snikRight > binLeft &&
+      snikTop < binBottom &&
+      snikBottom > binTop
+    ) {
+      // عند الاصطدام يكبر snik
+      let currentWidth = snik.offsetWidth;
+      let currentHeight = snik.offsetHeight;
+      snik.style.width = (currentWidth + 5) + "px";
+      snik.style.height = (currentHeight + 5) + "px";
+
+      // ويتغير مكان bin
+      const maxWidth = window.innerWidth - bin.offsetWidth;
+      const maxHeight = window.innerHeight - bin.offsetHeight;
+
+      const newTop = Math.floor(Math.random() * maxHeight);
+      const newLeft = Math.floor(Math.random() * maxWidth);
+
+      bin.style.top = newTop + "px";
+      bin.style.left = newLeft + "px";
+    }
+  });
+</script>
+</body>
+</html> 
